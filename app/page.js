@@ -14,7 +14,8 @@ export default function Dashboard() {
     if (isLogged !== "true") {
       router.replace("/login");
     } else {
-      setChecked(true);
+      const t = setTimeout(() => setChecked(true), 0);
+      return () => clearTimeout(t);
     }
   }, [router]);
 
